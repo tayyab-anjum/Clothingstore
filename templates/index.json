@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "hero_banner": {
+      "type": "hero-banner",
+      "settings": {
+        "tag": "AUTUMN / WINTER 2026 EDITION",
+        "heading": "ARCHITECTURAL SILHOUETTES. UNCOMPROMISING WEIGHT.",
+        "subtext": "Precision-engineered luxury streetwear constructed from custom 480GSM French terry and Japanese selvedge textiles.",
+        "button_label": "SHOP NOW",
+        "button_link": "#featured-collection",
+        "secondary_label": "ABOUT ATELIER",
+        "secondary_link": "#brand-story"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "subheading": "CORE ESSENTIALS",
+        "title": "CURATED COLLECTION",
+        "description": "Engineered for timeless versatility and structural drape.",
+        "products_to_show": 6,
+        "show_view_all": true
+      }
+    },
+    "brand_story": {
+      "type": "brand-story",
+      "settings": {
+        "tagline": "EDITORIAL ARCHIVE",
+        "heading": "CRAFTED FOR THOSE WHO DEMAND SUBSTANCE.",
+        "body_text": "Founded on the belief that everyday clothing should possess architectural weight and uncompromising structural integrity. We construct our garments using proprietary 480GSM French terry milled in small batches and finished with custom Japanese hardware.",
+        "button_text": "EXPLORE THE ARCHIVE",
+        "button_url": "#featured-collection"
+      }
+    }
+  },
+  "order": [
+    "hero_banner",
+    "featured_collection",
+    "brand_story"
+  ]
+}

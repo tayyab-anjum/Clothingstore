@@ -1,0 +1,225 @@
+<section class="featured-collection-section" id="featured-collection">
+  <div class="page-container">
+    
+    <div class="section-header-row reveal-on-scroll">
+      <div>
+        <span class="section-label">{{ section.settings.subheading | default: "Selected Pieces" }}</span>
+        <h2 class="section-title">{{ section.settings.title | default: "Core Uniform" }}</h2>
+        <p class="section-subtitle">{{ section.settings.description | default: "Heavyweight basics designed for everyday wear." }}</p>
+      </div>
+
+      {% if section.settings.show_view_all and section.settings.collection != blank %}
+        <a href="{{ section.settings.collection.url }}" class="btn-secondary" style="padding: 0.55rem 1.1rem; font-size: 0.75rem;">
+          View All
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="products-grid-container reveal-on-scroll">
+      {% assign products_to_show = section.settings.products_to_show | default: 6 %}
+
+      {% if section.settings.collection != blank and section.settings.collection.products.size > 0 %}
+        {% for product in section.settings.collection.products limit: products_to_show %}
+          <div class="theme-product-card stagger-item">
+            <a href="{{ product.url }}" class="card-image-wrapper">
+              {% if product.featured_image != blank %}
+                <img 
+                  src="{{ product.featured_image | image_url: width: 800 }}" 
+                  alt="{{ product.title | escape }}" 
+                  class="card-primary-img" 
+                  loading="lazy"
+                >
+                {% if product.images.size > 1 %}
+                  <img 
+                    src="{{ product.images[1] | image_url: width: 800 }}" 
+                    alt="{{ product.title | escape }} alternate view" 
+                    class="card-secondary-img" 
+                    loading="lazy"
+                  >
+                {% endif %}
+              {% endif %}
+
+              {% if product.compare_at_price > product.price %}
+                <span class="card-status-badge">Sale</span>
+              {% elsif forloop.index == 1 %}
+                <span class="card-status-badge">New</span>
+              {% elsif forloop.index == 2 %}
+                <span class="card-status-badge">Restock</span>
+              {% endif %}
+            </a>
+
+            <div class="card-details-box">
+              <span class="card-item-category">{{ product.type | default: "Apparel" }}</span>
+              <h3 class="card-item-title">
+                <a href="{{ product.url }}">{{ product.title }}</a>
+              </h3>
+              
+              <div class="card-item-price-row">
+                <span class="current-price">{{ product.price | money }}</span>
+                {% if product.compare_at_price > product.price %}
+                  <span class="compare-price">{{ product.compare_at_price | money }}</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <!-- Stand-in Authentic Products for Portfolio Demo -->
+        
+        <!-- Product 1: Tactical Aviator Bomber -->
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop" alt="Flight Bomber Jacket" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=800&auto=format&fit=crop" alt="Flight Bomber Jacket Back" class="card-secondary-img" loading="lazy">
+            <span class="card-status-badge">New</span>
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Outerwear</span>
+            <h3 class="card-item-title">Flight Bomber Jacket — Black</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$260.00</span>
+              <span class="card-spec-tag">Nylon Twill</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: Heavyweight Loopback Hoodie -->
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=800&auto=format&fit=crop" alt="480gsm Blank Hoodie" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=800&auto=format&fit=crop" alt="480gsm Blank Hoodie Detail" class="card-secondary-img" loading="lazy">
+            <span class="card-status-badge">Restock</span>
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Hoodies & Sweats</span>
+            <h3 class="card-item-title">480gsm Blank Hoodie — Washed Black</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$145.00</span>
+              <span class="card-spec-tag">480 GSM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3: Boxy Heavy Tee -->
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop" alt="Boxy Heavyweight Tee" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=800&auto=format&fit=crop" alt="Boxy Heavyweight Tee Alternate" class="card-secondary-img" loading="lazy">
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">T-Shirts</span>
+            <h3 class="card-item-title">Boxy Heavyweight Tee — Off White</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$75.00</span>
+              <span class="card-spec-tag">280 GSM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4: Wool Overcoat -->
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=800&auto=format&fit=crop" alt="Double-Breasted Wool Coat" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1548883354-7622d03aca27?q=80&w=800&auto=format&fit=crop" alt="Wool Coat Alternate" class="card-secondary-img" loading="lazy">
+            <span class="card-status-badge">Limited</span>
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Outerwear</span>
+            <h3 class="card-item-title">Double-Breasted Wool Overcoat — Charcoal</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$380.00</span>
+              <span class="card-spec-tag">100% Wool</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5: Tactical Cargo Pant -->
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1517445312882-bc9910d016b7?q=80&w=800&auto=format&fit=crop" alt="Pleated Ripstop Cargo" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=800&auto=format&fit=crop" alt="Cargo Alternate" class="card-secondary-img" loading="lazy">
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Trousers</span>
+            <h3 class="card-item-title">Pleated Ripstop Cargo — Olive</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$175.00</span>
+              <span class="card-spec-tag">Ripstop</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6: Heavyweight Zip Hoodie -->
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?q=80&w=800&auto=format&fit=crop" alt="French Terry Zip Hoodie" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=800&auto=format&fit=crop" alt="Zip Hoodie Back" class="card-secondary-img" loading="lazy">
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Hoodies & Sweats</span>
+            <h3 class="card-item-title">Two-Way Zip Hoodie — Carbon Grey</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$160.00</span>
+              <span class="card-spec-tag">480 GSM</span>
+            </div>
+          </div>
+        </div>
+
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Selected Pieces"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Core Uniform"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Heavyweight basics designed for everyday wear."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6,
+      "label": "Maximum products to show"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "Enable \"View all\" button"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

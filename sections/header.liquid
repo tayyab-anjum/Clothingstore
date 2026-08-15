@@ -1,0 +1,39 @@
+<header class="site-header" id="SiteHeader">
+  <div class="header-inner">
+    
+    <!-- Brand Logo -->
+    <a href="/" class="site-brand-logo">
+      <span>{{ shop.name | default: "CLOTH" }}</span>
+      <span class="brand-badge">STUDIO</span>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links-list">
+        <li><a href="#featured-collection" class="nav-item-link active">All Products</a></li>
+        <li><a href="#featured-collection" class="nav-item-link">Outerwear</a></li>
+        <li><a href="#featured-collection" class="nav-item-link">Hoodies & Sweats</a></li>
+        <li><a href="#featured-collection" class="nav-item-link">T-Shirts</a></li>
+        <li><a href="#brand-story" class="nav-item-link">About</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-action-icons">
+      <a href="/cart" class="header-icon-btn" aria-label="Bag">
+        <span>Bag</span>
+        <span class="cart-counter-pill">{{ cart.item_count | default: 0 }}</span>
+      </a>
+    </div>
+
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "header",
+  "class": "header-section",
+  "settings": []
+}
+{% endschema %}

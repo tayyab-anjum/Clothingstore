@@ -1,0 +1,99 @@
+<section class="brand-story-section" id="brand-story">
+  <div class="page-container">
+    <div class="story-grid-layout reveal-on-scroll">
+      
+      <div class="story-image-wrap">
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 1200 | image_tag: class: 'story-image', loading: 'lazy' }}
+        {% else %}
+          <img 
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop" 
+            alt="Studio Workshop" 
+            class="story-image"
+            loading="lazy"
+          >
+        {% endif %}
+      </div>
+
+      <div class="story-content-wrap">
+        <span class="section-label">{{ section.settings.tagline | default: "About the Label" }}</span>
+        <h2 class="section-title">{{ section.settings.heading | default: "Designed in London. Made in Portugal." }}</h2>
+        
+        <p class="story-paragraph">
+          {{ section.settings.body_text | default: "Founded in 2024. We operate outside the traditional fashion calendar, producing small, deliberate runs of heavyweight basics. All our jersey and fleece is custom-knitted in Barcelos, Portugal using 100% combed organic cotton." }}
+        </p>
+
+        <div class="story-stats-row">
+          <div class="stat-block">
+            <h4>480 GSM</h4>
+            <p>Custom Loopback Fleece</p>
+          </div>
+          <div class="stat-block">
+            <h4>Barcelos</h4>
+            <p>Milled in Portugal</p>
+          </div>
+          <div class="stat-block">
+            <h4>100%</h4>
+            <p>Organic Combed Cotton</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <a href="{{ section.settings.button_url | default: '#featured-collection' }}" class="btn-primary">
+            {{ section.settings.button_text | default: "Explore Collection" }}
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Story / About",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Editorial Image"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "About the Label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Designed in London. Made in Portugal."
+    },
+    {
+      "type": "textarea",
+      "id": "body_text",
+      "label": "Editorial Text",
+      "default": "Founded in 2024. We operate outside the traditional fashion calendar, producing small, deliberate runs of heavyweight basics. All our jersey and fleece is custom-knitted in Barcelos, Portugal using 100% combed organic cotton."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Story / About"
+    }
+  ]
+}
+{% endschema %}

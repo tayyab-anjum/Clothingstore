@@ -1,0 +1,104 @@
+<section class="hero-banner-section parallax-wrapper" id="Hero-{{ section.id }}">
+  <div class="hero-background-container">
+    {% if section.settings.image != blank %}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'hero-banner-image parallax-target', loading: 'eager' }}
+    {% else %}
+      <img 
+        src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=2400&auto=format&fit=crop" 
+        alt="Winter 2026 Collection" 
+        class="hero-banner-image parallax-target"
+        loading="eager"
+      >
+    {% endif %}
+    <div class="hero-gradient-overlay"></div>
+  </div>
+
+  <div class="page-container" style="width: 100%;">
+    <div class="hero-content-wrapper reveal-on-scroll">
+      {% if section.settings.tag != blank %}
+        <div class="hero-tag">
+          {{ section.settings.tag }}
+        </div>
+      {% endif %}
+
+      <h1 class="hero-main-heading">
+        {{ section.settings.heading | default: "Winter 2026 Collection" }}
+      </h1>
+
+      <p class="hero-subparagraph">
+        {{ section.settings.subtext | default: "Heavyweight cotton knitwear, wool tailoring, and structured outerwear. Made in small batches in Portugal." }}
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="{{ section.settings.button_link | default: '#featured-collection' }}" class="btn-primary">
+          {{ section.settings.button_label | default: "Shop Collection" }}
+        </a>
+        {% if section.settings.secondary_link != blank %}
+          <a href="{{ section.settings.secondary_link }}" class="btn-secondary">
+            {{ section.settings.secondary_label | default: "Lookbook" }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag",
+      "default": "New Arrivals • Drop 04"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Winter 2026 Collection"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Heavyweight cotton knitwear, wool tailoring, and structured outerwear. Made in small batches in Portugal."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary Button Label",
+      "default": "Shop Collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary Button Label",
+      "default": "Lookbook"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

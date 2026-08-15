@@ -1,0 +1,85 @@
+<footer class="site-footer-section" id="SiteFooter">
+  <div class="page-container">
+    <div class="footer-columns-grid reveal-on-scroll">
+      
+      <!-- Column 1: Brand Info -->
+      <div>
+        <a href="/" class="site-brand-logo">
+          <span>{{ shop.name | default: "CLOTH" }}</span>
+          <span class="brand-badge">STUDIO</span>
+        </a>
+        <p style="color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6; margin: 0.75rem 0 1.25rem 0; max-width: 300px;">
+          Independent clothing studio based in London. Heavyweight garments made in small batches in northern Portugal.
+        </p>
+        <div style="display: flex; gap: 0.75rem; font-size: 0.82rem; color: var(--color-text-secondary);">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <span>•</span>
+          <a href="#" aria-label="Twitter">Twitter</a>
+        </div>
+      </div>
+
+      <!-- Column 2: Collections -->
+      <div>
+        <h4 style="font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem; color: var(--color-text-muted);">Collections</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.85rem; color: var(--color-text-secondary);">
+          <li><a href="#featured-collection">Outerwear</a></li>
+          <li><a href="#featured-collection">Hoodies & Sweats</a></li>
+          <li><a href="#featured-collection">T-Shirts</a></li>
+          <li><a href="#featured-collection">Trousers</a></li>
+          <li><a href="#brand-story">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Customer Care -->
+      <div>
+        <h4 style="font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem; color: var(--color-text-muted);">Customer Care</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.85rem; color: var(--color-text-secondary);">
+          <li><a href="#">Shipping & Tracking</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Newsletter -->
+      <div>
+        <h4 style="font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.6rem; color: var(--color-text-muted);">Newsletter</h4>
+        <p style="font-size: 0.82rem; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 0.75rem;">
+          Subscribe for drop notifications and private release access.
+        </p>
+        
+        {% form 'customer', class: 'footer-newsletter-form' %}
+          <input 
+            type="email" 
+            name="contact[email]" 
+            class="footer-newsletter-input" 
+            placeholder="Your email address" 
+            required
+          >
+          <button type="submit" class="btn-primary" style="padding: 0.75rem 1.2rem; font-size: 0.75rem;">
+            Join
+          </button>
+        {% endform %}
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom-bar">
+      <p>© {{ 'now' | date: '%Y' }} {{ shop.name | default: 'CLOTH STUDIO' }}. All rights reserved.</p>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "footer",
+  "class": "footer-section",
+  "settings": []
+}
+{% endschema %}

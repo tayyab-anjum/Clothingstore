@@ -1,0 +1,190 @@
+<section class="collection-page-section" id="Collection-{{ section.id }}">
+  <div class="page-container">
+    
+    <div class="collection-banner-header reveal-on-scroll">
+      <span class="section-label">CATALOG ARCHIVE</span>
+      <h1 class="section-title">{{ collection.title | default: "ALL PRODUCTS" }}</h1>
+      <p class="section-subtitle">{{ collection.description | default: "Contemporary luxury streetwear engineered with custom 480GSM heavyweight fabrics and minimal proportions." }}</p>
+    </div>
+
+    <!-- Filter & Sort Toolbar -->
+    <div class="collection-toolbar reveal-on-scroll">
+      <div class="filter-tags-group">
+        <a href="{{ collection.url }}" class="filter-tag-pill active">All Pieces</a>
+        <a href="#outerwear" class="filter-tag-pill">Outerwear</a>
+        <a href="#hoodies" class="filter-tag-pill">Hoodies</a>
+        <a href="#tees" class="filter-tag-pill">T-Shirts</a>
+        <a href="#bottoms" class="filter-tag-pill">Bottoms</a>
+      </div>
+
+      <div>
+        <select class="sort-select" style="background:var(--color-bg-surface); border:1px solid var(--color-border); color:var(--color-text-main); padding:0.5rem 1rem; border-radius:4px; font-size:0.8rem;">
+          <option value="featured">Featured Drop</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="products-grid-container reveal-on-scroll">
+      {% if collection.products.size > 0 %}
+        {% for product in collection.products %}
+          <div class="theme-product-card stagger-item">
+            <a href="{{ product.url }}" class="card-image-wrapper">
+              {% if product.featured_image != blank %}
+                <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.title | escape }}" class="card-primary-img" loading="lazy">
+                {% if product.images.size > 1 %}
+                  <img src="{{ product.images[1] | image_url: width: 800 }}" alt="{{ product.title | escape }}" class="card-secondary-img" loading="lazy">
+                {% endif %}
+              {% endif %}
+              <span class="card-status-badge">CORE</span>
+            </a>
+            <div class="card-details-box">
+              <span class="card-item-category">{{ product.type | default: "Apparel" }}</span>
+              <h3 class="card-item-title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+              <div class="card-item-price-row">
+                <span class="current-price">{{ product.price | money }}</span>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <!-- Stand-in Complete 8-Piece Drop for Showcase -->
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop" alt="Tactical Aviator Bomber" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=800&auto=format&fit=crop" alt="Bomber alternate" class="card-secondary-img" loading="lazy">
+            <span class="card-status-badge">LIMITED DROP</span>
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Outerwear</span>
+            <h3 class="card-item-title">Tactical Aviator Bomber</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$260.00</span>
+              <span class="compare-price">$320.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=800&auto=format&fit=crop" alt="480GSM Boxy Loopback Hoodie" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=800&auto=format&fit=crop" alt="Hoodie alternate" class="card-secondary-img" loading="lazy">
+            <span class="card-status-badge">BESTSELLER</span>
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Hoodies & Knits</span>
+            <h3 class="card-item-title">480GSM Boxy Loopback Hoodie</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$145.00</span>
+              <span class="compare-price">$175.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop" alt="Architectural Dropped Heavy Tee" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=800&auto=format&fit=crop" alt="Tee alternate" class="card-secondary-img" loading="lazy">
+            <span class="card-status-badge">CORE</span>
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">T-Shirts</span>
+            <h3 class="card-item-title">Architectural Dropped Heavy Tee</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$75.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=800&auto=format&fit=crop" alt="Raw Wool Oversized Trench Coat" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1548883354-7622d03aca27?q=80&w=800&auto=format&fit=crop" alt="Trench alternate" class="card-secondary-img" loading="lazy">
+            <span class="card-status-badge">LIMITED DROP</span>
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Outerwear</span>
+            <h3 class="card-item-title">Raw Wool Oversized Trench Coat</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$380.00</span>
+              <span class="compare-price">$460.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1517445312882-bc9910d016b7?q=80&w=800&auto=format&fit=crop" alt="Pleated Wide Tactical Cargo" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=800&auto=format&fit=crop" alt="Cargo alternate" class="card-secondary-img" loading="lazy">
+            <span class="card-status-badge">BESTSELLER</span>
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Bottoms</span>
+            <h3 class="card-item-title">Pleated Wide Tactical Cargo</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$175.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?q=80&w=800&auto=format&fit=crop" alt="Relaxed French Terry Zip Hoodie" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=800&auto=format&fit=crop" alt="Zip alternate" class="card-secondary-img" loading="lazy">
+            <span class="card-status-badge">LOW STOCK</span>
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Hoodies & Knits</span>
+            <h3 class="card-item-title">Relaxed French Terry Zip Hoodie</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$160.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=800&auto=format&fit=crop" alt="Heavyweight Graphic Tee" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=800&auto=format&fit=crop" alt="Graphic alternate" class="card-secondary-img" loading="lazy">
+            <span class="card-status-badge">NEW</span>
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">T-Shirts</span>
+            <h3 class="card-item-title">Heavyweight Graphic Tee 'ELEVATION'</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$80.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=800&auto=format&fit=crop" alt="Tailored Wool Trouser" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop" alt="Trouser alternate" class="card-secondary-img" loading="lazy">
+            <span class="card-status-badge">LIMITED</span>
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Bottoms</span>
+            <h3 class="card-item-title">Tailored Relaxed Wool Blend Trouser</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$195.00</span>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "tag": "section",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}

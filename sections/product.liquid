@@ -1,0 +1,172 @@
+<section class="main-product-section" id="Product-{{ section.id }}">
+  <div class="page-container">
+    <div class="product-layout-grid reveal-on-scroll">
+      
+      <!-- Gallery Column -->
+      <div class="product-gallery-view">
+        <div class="product-main-view">
+          {% if product.featured_image != blank %}
+            <img 
+              id="main-product-image"
+              src="{{ product.featured_image | image_url: width: 1200 }}" 
+              alt="{{ product.title | escape }}"
+            >
+          {% else %}
+            <img 
+              id="main-product-image"
+              src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop" 
+              alt="480gsm Blank Hoodie"
+            >
+          {% endif %}
+        </div>
+
+        <!-- Thumbnails -->
+        <div class="product-gallery-thumbnails">
+          {% if product.images.size > 1 %}
+            {% for image in product.images %}
+              <button 
+                class="gallery-thumb-btn {% if forloop.first %}active{% endif %}" 
+                data-full-src="{{ image | image_url: width: 1200 }}"
+                aria-label="View product image {{ forloop.index }}"
+              >
+                <img src="{{ image | image_url: width: 200 }}" alt="{{ product.title | escape }} thumbnail">
+              </button>
+            {% endfor %}
+          {% else %}
+            <button class="gallery-thumb-btn active" data-full-src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop">
+              <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=200&auto=format&fit=crop" alt="Front View">
+            </button>
+            <button class="gallery-thumb-btn" data-full-src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=1200&auto=format&fit=crop">
+              <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=200&auto=format&fit=crop" alt="Fit View">
+            </button>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Details & Add to Cart Column -->
+      <div class="product-meta-details">
+        <span class="card-item-category">{{ product.type | default: "Hoodies & Sweats" }}</span>
+        <h1 class="product-heading-title">{{ product.title | default: "480gsm Blank Hoodie — Washed Black" }}</h1>
+
+        <div class="product-price-display">
+          <span class="price-main">{{ product.price | default: 14500 | money }}</span>
+          {% if product.compare_at_price > product.price %}
+            <span class="compare-price">{{ product.compare_at_price | money }}</span>
+          {% endif %}
+        </div>
+
+        {% form 'product', product, id: 'product-form-installment' %}
+          <select name="id" id="ProductSelect-{{ section.id }}" style="display: none;">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %}>
+                {{ variant.title }} - {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+
+          <!-- Size Selector Pills -->
+          <div class="option-selection-block">
+            <div class="option-selection-header">
+              <span>Size: <strong id="selected-size-label">M</strong></span>
+              <span style="color: var(--color-text-secondary); text-decoration: underline; cursor: pointer;">Size Guide</span>
+            </div>
+            <div class="size-pills-row">
+              <button type="button" class="size-pill-btn" data-size-value="S">S</button>
+              <button type="button" class="size-pill-btn active" data-size-value="M">M</button>
+              <button type="button" class="size-pill-btn" data-size-value="L">L</button>
+              <button type="button" class="size-pill-btn" data-size-value="XL">XL</button>
+              <button type="button" class="size-pill-btn" data-size-value="XXL">XXL</button>
+            </div>
+          </div>
+
+          <div class="product-cta-container">
+            <button type="submit" name="add" class="btn-primary product-add-to-cart-btn" id="AddToCart-{{ section.id }}">
+              <span>Add to Bag — {{ product.price | default: 14500 | money }}</span>
+            </button>
+          </div>
+        {% endform %}
+
+        <div style="border-top: 1px solid var(--color-border); padding-top: 1.25rem; margin-top: 1rem;">
+          <h4 style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.04em;">Garment Details</h4>
+          <p style="color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.6;">
+            {{ product.description | default: "Custom 480gsm organic loopback fleece. Dropped shoulders with a boxy, relaxed body. Finished with heavy 2x2 ribbing and double-layer hood without drawstrings. Pre-shrunk with an organic garment wash." }}
+          </p>
+          <ul style="margin: 0.75rem 0 0 1.2rem; color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6;">
+            <li>100% Combed Organic Cotton</li>
+            <li>Custom 480 GSM Weight</li>
+            <li>Made in Barcelos, Portugal</li>
+            <li>Relaxed fit (take your standard size)</li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border-subtle); display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8rem; color: var(--color-text-muted);">
+          <div>• Free express worldwide shipping on orders over $150</div>
+          <div>• Free 30-day returns and exchanges</div>
+          <div>• Dispatches within 24 hours</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Related Products -->
+    <div style="margin-top: 5rem; padding-top: 2.5rem; border-top: 1px solid var(--color-border);" class="reveal-on-scroll">
+      <span class="section-label">Coordinated Pieces</span>
+      <h2 class="section-title" style="margin-bottom: 1.75rem;">Complete the Uniform</h2>
+      
+      <div class="products-grid-container">
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1517445312882-bc9910d016b7?q=80&w=800&auto=format&fit=crop" alt="Pleated Ripstop Cargo" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=800&auto=format&fit=crop" alt="Cargo Detail" class="card-secondary-img" loading="lazy">
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Trousers</span>
+            <h3 class="card-item-title">Pleated Ripstop Cargo — Olive</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$175.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop" alt="Boxy Heavyweight Tee" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=800&auto=format&fit=crop" alt="Tee Alternate" class="card-secondary-img" loading="lazy">
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">T-Shirts</span>
+            <h3 class="card-item-title">Boxy Heavyweight Tee — Off White</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$75.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-product-card stagger-item">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop" alt="Flight Bomber Jacket" class="card-primary-img" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=800&auto=format&fit=crop" alt="Flight Bomber Detail" class="card-secondary-img" loading="lazy">
+          </div>
+          <div class="card-details-box">
+            <span class="card-item-category">Outerwear</span>
+            <h3 class="card-item-title">Flight Bomber Jacket — Black</h3>
+            <div class="card-item-price-row">
+              <span class="current-price">$260.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Template",
+  "tag": "section",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}
